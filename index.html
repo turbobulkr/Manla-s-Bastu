@@ -724,6 +724,7 @@ fin.onchange=async function(){
  }
  drawPrev();
 };
+var ENDPOINT="https://script.google.com/macros/s/AKfycbw-CWP4iEjPIZ3aSAgPlRHMsd3I0l0hd3KL1QIBKsyWiHevJbL_iwkWZhf7dQnG78_t/exec",TOKEN="CdjpN7i28PfKwNt_5KKQhDma";
 var EMPTY_IDS=["besk","fnamn","enamn","tel","mail","ort","tid"];
 function resetForm(){
  EMPTY_IDS.forEach(function(id){var e=document.getElementById(id);if(e)e.value=""});
@@ -754,7 +755,7 @@ $("#go").onclick=function(){
  if(g("tel"))L.push("Telefon: "+g("tel"));
  if(g("mail"))L.push("E-post: "+g("mail"));
  var files=photos.map(function(f,i){return new File([f],"bild-"+(i+1)+".jpg",{type:"image/jpeg"})});
- if(files.length)L.push("","Bilder: "+files.length+" st (kommer i ett separat mejl)");
+ if(files.length)L.push("","Bilder: "+files.length+" st (bifogade)");
  var txt=L.join("\n"),subject="Förfrågan: "+typ.value,who=g("fnamn")+" "+g("enamn");
  var mailto="mailto:"+EMAIL+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(txt);
  function A(href,t,cls){var a=document.createElement("a");a.href=href;a.textContent=t;if(cls)a.className=cls;return a}
@@ -778,26 +779,17 @@ $("#go").onclick=function(){
   note.appendChild(A("tel:+46793550026","Ring 079-355 00 26","btn alt"));
   showOut();
  }
+ function b64(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(",")[1]||"")};r.onerror=function(){rej(new Error("read"))};r.readAsDataURL(f)})}
  function send(){
   lock(true);out.style.display="none";
-  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},45000);
-  var fd=new FormData();
-  fd.append("_subject",subject);fd.append("_captcha","false");fd.append("_template","box");
-  fd.append("name",who);if(g("mail"))fd.append("email",g("mail"));
-  fd.append("message",txt);
-  var partial=false;
-  fetch("https://formsubmit.co/ajax/"+EMAIL,{method:"POST",body:fd,headers:{Accept:"application/json"},signal:ctl?ctl.signal:undefined})
-  .then(function(r){return r.json()})
-  .then(function(j){
-   if(!(j&&(j.success===true||j.success==="true")))throw new Error("fail");
-   if(!files.length)return;
-   var f2=new FormData();
-   f2.append("_subject","Bilder till förfrågan från "+who);f2.append("_captcha","false");f2.append("_template","box");
-   f2.append("name",who);f2.append("message","Bilder till förfrågan: "+typ.value+" från "+who+(g("tel")?", "+g("tel"):"")+(g("mail")?", "+g("mail"):"")+". "+files.length+" st.");
-   files.forEach(function(f,i){f2.append("attachment"+(i+1),f,f.name)});
-   return fetch("https://formsubmit.co/"+EMAIL,{method:"POST",body:f2,mode:"no-cors",signal:ctl?ctl.signal:undefined}).catch(function(){partial=true});
+  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},60000);
+  if(!ENDPOINT||ENDPOINT.indexOf("__")===0){clearTimeout(tm);lock(false);failed();return}
+  Promise.all(files.map(b64)).then(function(data){
+   var payload={t:TOKEN,hp:"",subject:subject,name:who,tel:g("tel"),mail:g("mail"),message:txt,files:data.map(function(d){return {data:d}})};
+   return fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload),redirect:"follow",signal:ctl?ctl.signal:undefined});
   })
-  .then(function(){clearTimeout(tm);lock(false);done(partial)})
+  .then(function(r){return r.json()})
+  .then(function(j){if(!(j&&j.ok===true))throw new Error("fail");clearTimeout(tm);lock(false);done(false)})
   .catch(function(){clearTimeout(tm);lock(false);failed()});
  }
  send();
