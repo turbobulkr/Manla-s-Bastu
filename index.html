@@ -436,6 +436,26 @@ h1 em,h2 em,.btx b em{font-family:"Anton","Oswald","Arial Narrow",Impact,sans-se
 
 #omdomen .award .awt{margin:0!important}
 #omdomen .award{gap:28px!important}
+
+/* ===== renare Planera ditt bygge ===== */
+#planera .lead{margin:0 0 14px}
+#planera .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 22px;font-size:.95rem;color:var(--mut)}
+#planera .flow span{display:inline-flex;align-items:center;gap:7px;color:var(--fg)}
+#planera .flow b{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:.78rem}
+#planera .flow i{font-style:normal;color:var(--mut)}
+#planera fieldset.when{border:0;margin:14px 0 0;padding:0;min-width:0}
+#planera fieldset.when legend{padding:0;font-weight:600;margin-bottom:8px}
+#planera .pills{display:flex;flex-wrap:wrap;gap:8px}
+#planera .pills label{margin:0;padding:9px 16px;border-radius:999px;border:1px solid var(--stroke,rgba(0,0,0,.18));background:rgba(255,255,255,.6);cursor:pointer;font-weight:500;font-size:.95rem}
+#planera .pills input:checked+label{background:var(--red);border-color:var(--red);color:#fff}
+#planera .pills input:focus-visible+label{outline:3px solid var(--gold);outline-offset:2px}
+#planera details.more{margin-top:14px}
+#planera details.more summary{cursor:pointer;font-weight:600;color:var(--red);list-style:none;padding:4px 0}
+#planera details.more summary::-webkit-details-marker{display:none}
+#planera details.more[open] summary{margin-bottom:8px}
+#planera .rev.miniq{max-width:none!important;margin:18px 0 0!important;padding:14px 18px!important;box-shadow:none!important}
+#planera .rev.miniq blockquote{font-size:.95rem!important}
+#planera .kn.areas{margin-top:14px;max-width:none}
 </style>
 </head>
 <body>
@@ -512,28 +532,28 @@ h1 em,h2 em,.btx b em{font-family:"Anton","Oswald","Arial Narrow",Impact,sans-se
 
 <section id="planera"><div class="wrap">
 <h2>Planera ditt <em>bygge</em></h2>
-<p>Berätta vad du vill ha gjort så återkommer vi med ett förslag och en <b>gratis offert</b>. Vi bygger i <span translate="no">Gävleborg</span>, <span translate="no">Dalarna</span>, <span translate="no">Jämtland</span>, <span translate="no">Västernorrland</span>, <span translate="no">Uppsala</span> och Stockholms län.</p>
-<ol class="steps"><li><b>1</b> Berätta om ditt bygge och skicka gärna bilder</li><li><b>2</b> Vi hör av oss med förslag och gratis offert</li><li><b>3</b> Du bestämmer, sedan bygger vi</li></ol>
-<ul class="assure"><li>Gratis offert</li><li>Du pratar direkt med dem som bygger</li><li>Vi svarar så snart vi kan</li></ul>
-<figure class="rev miniq rv"><blockquote>Mycket kunnig och tillmötesgående ägare. Kan sin sak och bygger efter kundens önskemål. Mycket nöjd med vår bastu!</blockquote><figcaption><b translate="no">Carl Brännström</b><span>31 mars 2025</span></figcaption></figure>
+<p class="lead">Berätta vad du vill ha gjort så återkommer vi med ett förslag och en <b>gratis offert</b>.</p>
+<p class="flow" aria-label="Så går det till"><span><b>1</b> Berätta</span><i aria-hidden="true">→</i><span><b>2</b> Vi hör av oss</span><i aria-hidden="true">→</i><span><b>3</b> Du bestämmer</span></p>
 <form id="f" onsubmit="return false" novalidate>
 <fieldset><legend>Vad vill du ha gjort?</legend>
 <select id="typ"><option value="">Välj…</option><option value="Bastu">Bastu</option><option value="Altan eller trall">Altan eller trall</option><option value="Entré eller veranda">Entré eller veranda</option><option value="Lusthus eller uthus">Lusthus eller uthus</option><option value="Räcke eller staket">Räcke eller staket</option><option value="Tak eller reparation">Tak eller reparation</option><option value="Annat snickeri">Annat snickeri</option><option value="Målning">Målning</option></select></fieldset>
 <div id="fields"></div>
 <label for="besk">Berätta mer om vad du vill ha gjort</label><textarea id="besk" rows="3"></textarea>
-<div class="row"><div><label for="fnamn">Förnamn</label><input id="fnamn" autocomplete="given-name"></div><div><label for="enamn">Efternamn</label><input id="enamn" autocomplete="family-name"></div></div>
-<div class="row"><div><label for="tel">Telefon</label><input id="tel" type="tel" autocomplete="tel"></div><div><label for="mail">E-post</label><input id="mail" type="email" autocomplete="email"></div></div>
-<p class="kn">Fyll i telefon eller e-post, minst ett av dem, så att vi kan svara dig.</p>
-<label for="ort">Ort eller adress där jobbet ska göras</label><input id="ort" autocomplete="address-level2">
-<label for="tid">När vill du ha det gjort?</label><input id="tid" placeholder="Till exempel nästa vår">
-<label for="foton">Bilder på platsen eller på det du vill ha (valfritt)</label>
+<div class="row"><div><label for="namn">Namn</label><input id="namn" autocomplete="name"></div><div><label for="tel">Telefon</label><input id="tel" type="tel" autocomplete="tel"></div></div>
+<div class="row"><div><label for="mail">E-post</label><input id="mail" type="email" autocomplete="email"></div><div><label for="ort">Ort</label><input id="ort" autocomplete="address-level2"></div></div>
+<p class="kn">Telefon eller e-post räcker, minst ett av dem.</p>
+<fieldset class="when"><legend>När vill du ha det gjort?</legend><div class="pills"><input class="vh" type="radio" name="tid" id="t1" value="Så snart som möjligt"><label for="t1">Så snart som möjligt</label><input class="vh" type="radio" name="tid" id="t2" value="Inom ett år"><label for="t2">Inom ett år</label><input class="vh" type="radio" name="tid" id="t3" value="Vet inte än"><label for="t3">Vet inte än</label></div></fieldset>
+<details class="more"><summary>+ Lägg till bilder (valfritt)</summary>
 <div class="filepick"><input id="foton" class="vh" type="file" accept="image/*" multiple><label class="filebtn" for="foton">Välj bilder</label><span class="filest" id="filest">Inga bilder valda</span></div>
 <div class="prev" id="prev"></div>
-<span class="hint">Bilder hjälper oss att ge ett bättre förslag. Du kan välja upp till 8 bilder.</span>
+<span class="hint">Bilder hjälper oss att ge ett bättre förslag. Upp till 8 bilder.</span>
+</details>
 <div class="sendrow"><button class="btn" id="go" type="button">Skicka förfrågan</button><button class="btn alt" id="rst" type="button">Börja om</button></div>
 <div class="err" id="err" role="alert"></div>
 <div id="out"><p class="note" id="cnote"></p></div>
 </form>
+<figure class="rev miniq rv"><blockquote>Mycket kunnig och tillmötesgående ägare. Kan sin sak och bygger efter kundens önskemål. Mycket nöjd med vår bastu!</blockquote><figcaption><b translate="no">Carl Brännström</b><span>31 mars 2025</span></figcaption></figure>
+<p class="kn areas">Vi bygger i <span translate="no">Gävleborg</span>, <span translate="no">Dalarna</span>, <span translate="no">Jämtland</span>, <span translate="no">Västernorrland</span>, <span translate="no">Uppsala</span> och Stockholms län.</p>
 </div></section>
 
 <section id="kontakt" class="tint"><div class="wrap">
@@ -725,10 +745,11 @@ fin.onchange=async function(){
  drawPrev();
 };
 var ENDPOINT="https://script.google.com/macros/s/AKfycbw-CWP4iEjPIZ3aSAgPlRHMsd3I0l0hd3KL1QIBKsyWiHevJbL_iwkWZhf7dQnG78_t/exec",TOKEN="CdjpN7i28PfKwNt_5KKQhDma";
-var EMPTY_IDS=["besk","fnamn","enamn","tel","mail","ort","tid"];
+var EMPTY_IDS=["besk","namn","tel","mail","ort"];
 function resetForm(){
  EMPTY_IDS.forEach(function(id){var e=document.getElementById(id);if(e)e.value=""});
  typ.value="";typ.onchange();
+ $$("input[name=tid]").forEach(function(r){r.checked=false});var mo=document.querySelector("details.more");if(mo)mo.open=false;
  photos.forEach(function(f){try{URL.revokeObjectURL(f._u)}catch(x){}});photos.length=0;drawPrev();
  $("#err").textContent="";var o=$("#out");o.style.display="none";$("#cnote").textContent="";
  var b=$("#go");b.disabled=false;b.textContent="Skicka förfrågan";
@@ -739,7 +760,7 @@ $("#go").onclick=function(){
  var err=$("#err"),out=$("#out"),note=$("#cnote"),btn=$("#go");
  err.textContent="";
  if(!typ.value){err.textContent="Välj vad du vill ha gjort.";return}
- if(!g("fnamn")||!g("enamn")){err.textContent="Skriv både förnamn och efternamn.";return}
+ if(!g("namn")){err.textContent="Skriv ditt namn.";return}
  if(!g("tel")&&!g("mail")){err.textContent="Ange telefon eller e-post så att vi kan nå dig.";return}
  var L=["Förfrågan till Manla’s Bastu","","Vad: "+typ.value];
  (Q[typ.value]||[]).forEach(function(q,i){
@@ -749,14 +770,14 @@ $("#go").onclick=function(){
   }else{var v=g(qid(i));if(v)L.push(q[1]+": "+v)}
  });
  if(g("besk"))L.push("Beskrivning: "+g("besk"));
- if(g("tid"))L.push("Önskad tid: "+g("tid"));
- L.push("","Namn: "+g("fnamn")+" "+g("enamn"));
+ var tv=document.querySelector("input[name=tid]:checked");if(tv)L.push("Önskad tid: "+tv.value);
+ L.push("","Namn: "+g("namn"));
  if(g("ort"))L.push("Ort eller adress: "+g("ort"));
  if(g("tel"))L.push("Telefon: "+g("tel"));
  if(g("mail"))L.push("E-post: "+g("mail"));
  var files=photos.map(function(f,i){return new File([f],"bild-"+(i+1)+".jpg",{type:"image/jpeg"})});
  if(files.length)L.push("","Bilder: "+files.length+" st (bifogade)");
- var txt=L.join("\n"),subject="Förfrågan: "+typ.value,who=g("fnamn")+" "+g("enamn");
+ var txt=L.join("\n"),subject="Förfrågan: "+typ.value,who=g("namn");
  var mailto="mailto:"+EMAIL+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(txt);
  function A(href,t,cls){var a=document.createElement("a");a.href=href;a.textContent=t;if(cls)a.className=cls;return a}
  function B(t,cls,fn){var b=mk("button",cls,t);b.type="button";b.onclick=fn;return b}
